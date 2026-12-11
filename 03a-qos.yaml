@@ -1,0 +1,12 @@
+# Scene 3a: iperf3 client, no bandwidth limit yet (limit -> 03b-qos-limit.yaml).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: iperf-klient
+  namespace: firma
+spec:
+  terminationGracePeriodSeconds: 0
+  containers:
+    - name: netshoot
+      image: nicolaka/netshoot:latest
+      command: ["sleep", "infinity"]

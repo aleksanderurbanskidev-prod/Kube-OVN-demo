@@ -1,0 +1,48 @@
+# Scene 4a: two VPCs with the SAME CIDR 10.0.1.0/24 (like two VRFs). Pods -> 04b-vpc-pods.yaml.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: klient-a
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: klient-b
+---
+apiVersion: kubeovn.io/v1
+kind: Vpc
+metadata:
+  name: vpc-a
+spec:
+  namespaces:
+    - klient-a
+---
+apiVersion: kubeovn.io/v1
+kind: Vpc
+metadata:
+  name: vpc-b
+spec:
+  namespaces:
+    - klient-b
+---
+apiVersion: kubeovn.io/v1
+kind: Subnet
+metadata:
+  name: siec-a
+spec:
+  vpc: vpc-a
+  protocol: IPv4
+  cidrBlock: 10.0.1.0/24
+  namespaces:
+    - klient-a
+---
+apiVersion: kubeovn.io/v1
+kind: Subnet
+metadata:
+  name: siec-b
+spec:
+  vpc: vpc-b
+  protocol: IPv4
+  cidrBlock: 10.0.1.0/24
+  namespaces:
+    - klient-b

@@ -1,0 +1,17 @@
+# Scene 1c: open the private subnet "firma" to the default pod network.
+# Same Subnet as 01a-subnet.yaml, only allowSubnets changed - kubectl apply updates it in place.
+apiVersion: kubeovn.io/v1
+kind: Subnet
+metadata:
+  name: firma
+spec:
+  protocol: IPv4
+  cidrBlock: 10.66.0.0/24
+  gateway: 10.66.0.1
+  excludeIps:
+    - 10.66.0.1
+  namespaces:
+    - firma
+  private: true
+  allowSubnets:
+    - 10.16.0.0/16

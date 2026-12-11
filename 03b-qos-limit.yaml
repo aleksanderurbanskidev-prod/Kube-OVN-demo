@@ -1,0 +1,17 @@
+# Scene 3b: same pod as 03a-qos.yaml + bandwidth limit (Mbit/s).
+# Annotations are mutable, so kubectl apply changes the limit live, without restarting the pod.
+# burst 0 = no extra burst on top of the limit (default is 80% of the rate).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: iperf-klient
+  namespace: firma
+  annotations:
+    ovn.kubernetes.io/egress_rate: "20"
+    ovn.kubernetes.io/egress_burst: "0"
+spec:
+  terminationGracePeriodSeconds: 0
+  containers:
+    - name: netshoot
+      image: nicolaka/netshoot:latest
+      command: ["sleep", "infinity"]

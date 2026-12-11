@@ -1,0 +1,7 @@
+# Kube-OVN v1.17.3 (chart kube-ovn-v2) on kind / Docker Desktop (macOS arm64).
+# Defaults are fine otherwise: 1x ovn-central (master = node labelled kube-ovn/role=master in kind-config.yaml).
+
+# Docker Desktop kernel has openvswitch built in (CONFIG_OPENVSWITCH=y) and no /lib/modules,
+# so modprobe would fail.
+ovsOvn:
+  disableModulesManagement: true

@@ -1,0 +1,16 @@
+# Scene 2: fixed IP + MAC - survives pod recreation (CNFs, licences, IP-based firewall rules).
+# Also runs the iperf3 server for scene 3.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: serwer
+  namespace: firma
+  annotations:
+    ovn.kubernetes.io/ip_address: 10.66.0.100
+    ovn.kubernetes.io/mac_address: 00:00:00:66:00:64
+spec:
+  terminationGracePeriodSeconds: 0
+  containers:
+    - name: netshoot
+      image: nicolaka/netshoot:latest
+      command: ["iperf3", "-s"]

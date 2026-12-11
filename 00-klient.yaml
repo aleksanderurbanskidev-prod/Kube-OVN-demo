@@ -1,0 +1,12 @@
+# Test pod in the default subnet ovn-default (10.16.0.0/16).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: klient
+  namespace: default
+spec:
+  terminationGracePeriodSeconds: 0
+  containers:
+    - name: netshoot
+      image: nicolaka/netshoot:latest
+      command: ["sleep", "infinity"]

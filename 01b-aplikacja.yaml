@@ -1,0 +1,16 @@
+# Scene 1b: pod in namespace "firma" - gets an IP from 10.66.0.0/24.
+# Apply after 01a, a pod in a brand new namespace can fail before its "default" ServiceAccount exists.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: aplikacja
+  namespace: firma
+  annotations:
+    # explicit, otherwise the pod can race the namespace->subnet binding and land in ovn-default
+    ovn.kubernetes.io/logical_switch: firma
+spec:
+  terminationGracePeriodSeconds: 0
+  containers:
+    - name: netshoot
+      image: nicolaka/netshoot:latest
+      command: ["sleep", "infinity"]

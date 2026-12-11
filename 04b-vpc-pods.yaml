@@ -1,0 +1,28 @@
+# Scene 4b: one pod per VPC - both get 10.0.1.2 and can't see each other or the rest of the cluster.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app
+  namespace: klient-a
+  annotations:
+    ovn.kubernetes.io/logical_switch: siec-a
+spec:
+  terminationGracePeriodSeconds: 0
+  containers:
+    - name: netshoot
+      image: nicolaka/netshoot:latest
+      command: ["sleep", "infinity"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app
+  namespace: klient-b
+  annotations:
+    ovn.kubernetes.io/logical_switch: siec-b
+spec:
+  terminationGracePeriodSeconds: 0
+  containers:
+    - name: netshoot
+      image: nicolaka/netshoot:latest
+      command: ["sleep", "infinity"]
