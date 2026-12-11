@@ -24,9 +24,10 @@
 
 ## Instalacja
 
-Wymagania: Docker (min. **4 GB RAM** dla Dockera), [`kind`](https://kind.sigs.k8s.io/), `kubectl`, `helm`.
+Wymagania: Docker (min. **4 GB RAM** dla Dockera), [`kind`](https://kind.sigs.k8s.io/), `kubectl`, `helm`. Wszystkie manifesty znajdują się w katalogu `Manifests/`.
 
 ```bash
+cd Manifests
 kind create cluster --config kind-config.yaml
 helm install kube-ovn oci://ghcr.io/kubeovn/charts/kube-ovn-v2 --version v1.17.3 -n kube-system -f values.yaml
 kubectl -n kube-system wait --for=condition=Ready pod --all --timeout=600s
@@ -34,7 +35,7 @@ kubectl -n kube-system wait --for=condition=Ready pod --all --timeout=600s
 
 Do `helm install` węzły są `NotReady` - to normalne, nie ma jeszcze sieci.
 
-**Linux:** Docker Desktop (macOS/Windows) ma moduł `openvswitch` wbudowany w jądro. Na zwykłym Linuksie najpierw `sudo modprobe openvswitch` (albo usuń ustawienie z `values.yaml`, wtedy Kube-OVN załaduje moduł sam). Testowane tylko na macOS arm64.
+**Linux / WSL2:** Docker Desktop (macOS/Windows) ma moduł `openvswitch` wbudowany w jądro. Na zwykłym Linuksie i WSL2 najpierw `sudo modprobe openvswitch` (albo usuń ustawienie z `values.yaml`, wtedy Kube-OVN załaduje moduł sam). Działa też na Linuksie/WSL2 x86_64 po `sudo modprobe openvswitch`.
 
 **CLI `kubectl ko`** - pobierz `kubectl-ko-<os>-<arch>.tar.gz` z [release v1.17.3](https://github.com/kubeovn/kube-ovn/releases/tag/v1.17.3), rozpakuj i wrzuć do katalogu w `PATH`. Sprawdzenie: `kubectl ko version`.
 
@@ -87,7 +88,7 @@ kubectl -n firma delete pod serwer
 kubectl apply -f 02-static-ip.yaml
 kubectl -n firma get pod serwer -o wide
 ```
-Za każdym razem `10.66.0.100` - adnotacja `ovn.kubernetes.io/ip_address`. W zwykłym Kubernetesie IP poda jest losowe.
+Za każdym razem `10.66.0.100` - adnotacja `ovn.kubernetes.io/ip_address` (oraz stały adres MAC przez `ovn.kubernetes.io/mac_address`). W zwykłym Kubernetesie IP poda jest losowe.
 
 ### 3. QoS - limit pasma na żywo
 
@@ -112,8 +113,10 @@ Oba pody mają **ten sam IP `10.0.1.2`** - są w osobnych VPC (jak dwa VRF-y / d
 ```bash
 kubectl -n klient-a exec app -- ping -c 2 -W 1 <IP poda klient>
 kubectl ko exec nbctl -- ls-list
+kubectl ko exec nbctl -- lr-list
+kubectl get ip
 ```
-Brak łączności z resztą klastra. `ls-list` - każda podsieć to logiczny przełącznik w bazie OVN.
+Brak łączności z resztą klastra. `ls-list` - każda podsieć to logiczny przełącznik w bazie OVN, `lr-list` pokazuje osobne routery dla każdego VPC, a `kubectl get ip` wyświetla tabelę IPAM.
 
 ## Sprzątanie
 
@@ -134,4 +137,4 @@ Cały klaster: `kind delete cluster --name kube-ovn`
 - **Cilium** - chaining: Kube-OVN robi L2/L3, Cilium polityki eBPF i obserwowalność (Hubble).
 - **MetalLB**, **Submariner** / OVN-IC (multi-cluster), **Prometheus + Grafana** (gotowe metryki).
 
-Przetestowane: Kube-OVN v1.17.3, Kubernetes v1.37.0, kind v0.33.0, Docker Desktop na macOS arm64.
+Przetestowane: Kube-OVN v1.17.3, Kubernetes v1.37.0, kind v0.33.0, Docker Desktop na macOS arm64 oraz Linux/WSL2 x86_64.
