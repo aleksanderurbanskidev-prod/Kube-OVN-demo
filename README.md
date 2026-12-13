@@ -21,6 +21,11 @@
 | `03b-qos-limit.yaml` | ten sam pod z **limitem pasma 20 Mbit/s** |
 | `04a-vpc.yaml` | **dwa VPC** z tym samym CIDR `10.0.1.0/24` |
 | `04b-vpc-pods.yaml` | po jednym podzie w każdym VPC |
+| `setup.sh` | automatyczne postawienie klastra, Kube-OVN i pre-load `netshoot` |
+| `demo.sh` | interaktywne demo scen `0–4` krok po kroku (na Enter) |
+| `cleanup.sh` | czyszczenie zasobów demo (`--cluster` usuwa cały klaster) |
+
+Szybki start ze skryptami: `./setup.sh` → `./demo.sh` → `./cleanup.sh`.
 
 ## Instalacja
 
